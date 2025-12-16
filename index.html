@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>可编辑页面</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    .card {
+      border: 1px solid #ccc;
+      padding: 16px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    img {
+      max-width: 100%;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>编辑内容</h2>
+
+<!-- 输入文字 -->
+<input type="text" id="textInput" placeholder="输入文字">
+<button onclick="updateText()">更新文字</button>
+
+<br><br>
+
+<!-- 上传图片 -->
+<input type="file" accept="image/*" onchange="loadImage(event)">
+
+<!-- 显示区 -->
+<div class="card">
+  <h3 id="displayText">这里显示文字</h3>
+  <img id="displayImage">
+</div>
+
+<script>
+  function updateText() {
+    const text = document.getElementById('textInput').value;
+    document.getElementById('displayText').innerText = text;
+  }
+
+  function loadImage(event) {
+    const img = document.getElementById('displayImage');
+    img.src = URL.createObjectURL(event.target.files[0]);
+  }
+</script>
+
+</body>
+</html>
